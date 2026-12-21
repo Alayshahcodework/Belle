@@ -385,40 +385,6 @@ button:disabled {
   font-size: 18px;
 }
 
-.demo-cards {
-  display: grid;
-  gap: 7px;
-  margin-bottom: 22px;
-  max-height: 248px;
-  overflow: auto;
-  padding-right: 4px;
-}
-
-.demo-card {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  text-decoration: none;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 14px;
-  transition: all 0.15s ease;
-}
-
-.demo-card span {
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.demo-card:hover {
-  border-color: var(--blue-300);
-  background: var(--blue-50);
-}
-
 .launch-btn {
   display: grid;
   grid-template-columns: 44px 1fr;
@@ -806,48 +772,83 @@ button:disabled {
   color: var(--ink-faint);
 }
 
-.demo-accounts {
-  margin-top: 18px;
+/* ------------------------------------------- "just trying it out?" notes */
+/* Shown on the launcher and staff sign in so a visitor without a physical
+   card or an account can still get in. Values live in shared/demo.js. */
+.demo-hint {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--yellow-50);
+  border: 1px solid var(--yellow-300);
+  border-radius: var(--r-md);
   font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
 }
 
-.demo-accounts summary {
-  cursor: pointer;
-  color: var(--blue-600);
-  font-weight: 500;
+.demo-hint strong {
+  display: block;
+  color: var(--yellow-700);
+  margin-bottom: 2px;
 }
 
-.demo-list {
-  display: grid;
-  gap: 6px;
-  margin-top: 11px;
-  max-height: 210px;
-  overflow: auto;
-  padding-right: 4px;
+.demo-hint p {
+  margin: 0;
+  color: var(--ink-soft);
 }
 
-.demo-list button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  text-align: left;
-  border: 1px solid var(--line);
+.demo-hint code {
+  background: var(--surface);
+  border: 1px solid var(--yellow-300);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.demo-hint-btn {
+  margin-top: 9px;
+  border: 1px solid var(--yellow-500);
   border-radius: var(--r-sm);
   background: var(--surface);
-  padding: 8px 11px;
+  color: var(--yellow-700);
+  padding: 6px 12px;
   font-size: 13px;
   font-weight: 600;
 }
 
-.demo-list button:hover {
-  border-color: var(--blue-300);
-  background: var(--blue-50);
+.demo-hint-btn:hover {
+  background: var(--yellow-100);
 }
 
-.demo-list span {
-  font-size: 11.5px;
-  font-weight: 400;
+.demo-hint-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.demo-hint-list button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  text-align: left;
+  border: 1px solid var(--yellow-300);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: 8px 11px;
+}
+
+.demo-hint-list button:hover {
+  border-color: var(--yellow-500);
+  background: var(--yellow-100);
+}
+
+.demo-hint-list span {
+  font-size: 12.5px;
   color: var(--ink-soft);
 }
 
@@ -1280,17 +1281,6 @@ button:disabled {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.45;
-}
-
-/* A card whose chart will divert food requests to the nurse. Marked so a
-   demo does not look broken when the safety rule fires as designed. */
-.demo-card.restricted {
-  border-color: var(--yellow-300);
-  background: var(--yellow-50);
-}
-
-.demo-card.restricted span {
-  color: var(--yellow-700);
 }
 
 /* ================================================================== admin */

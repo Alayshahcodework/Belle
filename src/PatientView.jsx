@@ -236,6 +236,9 @@ export default function PatientView({ cardId }) {
         <h1>Card not recognised</h1>
         <p>{loadError}</p>
         <p className="muted">Please ask a member of staff for help.</p>
+        <a className="back-link" href="#/">
+          ‹ Back to the start screen
+        </a>
       </div>
     );
   }

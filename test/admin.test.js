@@ -127,10 +127,10 @@ test('only the charge nurse passes the admin gate', async () => {
   }
 });
 
-test('the sign-in shortcut list only shows built-in accounts', async () => {
+test('the staff list marks added accounts as not built in and hides credentials', async () => {
   const { auth } = await fresh();
   auth.addStaff({ username: 'extra.one', displayName: 'Extra', role: 'pct', password: 'longenough' });
-  assert.equal(auth.listDemoAccounts().length, 13);
+  assert.equal(auth.listStaff().filter((a) => a.builtIn).length, 13);
   assert.equal(auth.listStaff().length, 14);
   assert.ok(auth.listStaff().every((a) => !('password' in a) && !('hash' in a)));
 });

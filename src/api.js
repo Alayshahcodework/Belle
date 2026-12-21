@@ -43,8 +43,6 @@ export const createRequest = (payload) => post('/api/requests', payload);
 export const getMyRequests = (cardId) => fetch(`/api/my-requests/${cardId}`).then(json);
 
 // --- staff -------------------------------------------------------------------
-export const listDemoAccounts = () => fetch('/api/auth/accounts').then(json);
-
 export async function staffLogin(username, password) {
   const session = await post('/api/auth/login', { username, password });
   setToken(session.token);

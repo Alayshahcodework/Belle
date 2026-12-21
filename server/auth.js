@@ -81,11 +81,6 @@ const summary = (account) => ({
   builtIn: Boolean(account.builtIn),
 });
 
-/** Built-in accounts only: what the sign-in page offers as a shortcut. */
-export function listDemoAccounts() {
-  return [...accounts.values()].filter((a) => a.builtIn).map(summary);
-}
-
 /** Every account, without credentials. */
 export function listStaff() {
   return [...accounts.values()].map(summary);

@@ -4,6 +4,7 @@ import StaffLogin from './StaffLogin.jsx';
 import StaffView from './StaffView.jsx';
 import AdminView from './AdminView.jsx';
 import { getToken, staffMe, clearToken } from './api.js';
+import { DEMO_CARD } from '../shared/demo.js';
 
 function useHashRoute() {
   const [hash, setHash] = useState(() => window.location.hash || '#/');
@@ -17,15 +18,7 @@ function useHashRoute() {
 
 /** Dev launcher. Physical NFC cards go straight to #/t/<cardId>. */
 function Launcher() {
-  const [cards, setCards] = useState([]);
   const [manual, setManual] = useState('');
-
-  useEffect(() => {
-    fetch('/api/demo/cards')
-      .then((r) => (r.ok ? r.json() : []))
-      .then(setCards)
-      .catch(() => setCards([]));
-  }, []);
 
   return (
     <div className="launcher">
@@ -45,6 +38,17 @@ function Launcher() {
           <code> /#/t/&lt;card id&gt;</code> directly. Simulate a tap:
         </p>
 
+        <div className="demo-hint">
+          <strong>Just trying Belle out?</strong>
+          <p>
+            Enter the example card <code>{DEMO_CARD.cardId}</code> ({DEMO_CARD.name}, room{' '}
+            {DEMO_CARD.room}) in the box below and press →.
+          </p>
+          <button type="button" className="demo-hint-btn" onClick={() => setManual(DEMO_CARD.cardId)}>
+            Fill it in for me
+          </button>
+        </div>
+
         <form
           className="type-row"
           onSubmit={(event) => {
@@ -55,30 +59,11 @@ function Launcher() {
           <input
             value={manual}
             onChange={(event) => setManual(event.target.value)}
-            placeholder="CARD-6D7E7F"
+            placeholder={DEMO_CARD.cardId}
             aria-label="Card id"
           />
           <button type="submit">→</button>
         </form>
-
-        {cards.length > 0 ? (
-          <div className="demo-cards">
-            {cards.map((card) => (
-              <a
-                key={card.cardId}
-                className={`demo-card${card.dietRestricted ? ' restricted' : ''}`}
-                href={`#/t/${card.cardId}`}
-              >
-                <strong>
-                  Room {card.room} · {card.firstName}
-                </strong>
-                <span>
-                  {card.cardId} · {card.language} · {card.dietOrder}
-                </span>
-              </a>
-            ))}
-          </div>
-        ) : null}
 
         <a className="launch-btn staff" href="#/staff">
           <span aria-hidden="true">📋</span>

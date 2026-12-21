@@ -24,7 +24,6 @@ import {
 import { SHIFTS, STAFFING, shiftFor, staffOnDuty } from '../shared/eta.js';
 import {
   addStaff,
-  listDemoAccounts,
   listStaff,
   login,
   logout,
@@ -36,7 +35,6 @@ import {
 import { applyGuardrails } from './guardrails.js';
 import {
   addPatient,
-  allPatients,
   bedsideProfile,
   patientByCard,
   patientById,
@@ -141,37 +139,6 @@ app.get('/api/session/:cardId', (req, res) => {
   res.json(bedsideProfile(patient));
 });
 
-// --- demo affordance ---------------------------------------------------------
-// Lets the launcher simulate an NFC tap without physical cards. Returns no
-// clinical detail. REMOVE before anything resembling production.
-app.get('/api/demo/cards', (_req, res) => {
-  const roster = allPatients();
-
-  // An even spread across the floor, not the first twelve rows -- those
-  // happen to be surgical admissions and five of them are NPO, which made
-  // every food request on the launcher divert to a nurse and look broken.
-  const step = Math.max(1, Math.floor(roster.length / 12));
-  const spread = [];
-  for (let i = 0; i < roster.length && spread.length < 12; i += step) spread.push(roster[i]);
-
-  const diverts = (p) => p.npo || p.dysphagia || p.fluidRestricted;
-
-  res.json(
-    spread
-      // Regular diets first, so the obvious card to tap behaves the obvious
-      // way. The restricted ones stay in the list -- they are the safety demo.
-      .sort((a, b) => Number(diverts(a)) - Number(diverts(b)))
-      .map((p) => ({
-        cardId: p.cardId,
-        room: p.room,
-        firstName: p.firstName,
-        language: p.language,
-        dietOrder: p.dietOrder,
-        dietRestricted: diverts(p),
-      })),
-  );
-});
-
 // --- classification preview (voice confirmation card) ------------------------
 app.post('/api/classify', async (req, res) => {
   const text = typeof req.body?.text === 'string' ? req.body.text : '';
@@ -240,8 +207,6 @@ app.get('/api/my-requests/:cardId', (req, res) => {
 });
 
 // --- staff auth --------------------------------------------------------------
-app.get('/api/auth/accounts', (_req, res) => res.json(listDemoAccounts()));
-
 app.post('/api/auth/login', (req, res) => {
   const session = login(req.body?.username, req.body?.password);
   if (!session) return res.status(401).json({ error: 'wrong username or password' });

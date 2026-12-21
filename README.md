@@ -26,7 +26,7 @@ npm run build && npm start   # http://localhost:8787
 | Staff sign in | `/#/staff` |
 
 ```bash
-npm test     # 76 tests across 7 files
+npm test     # 80 tests across 8 files
 ```
 
 | Suite | Covers |
@@ -38,6 +38,7 @@ npm test     # 76 tests across 7 files
 | `voiceflow.test.js` | prompt → listen → retry → confirm, and giving up |
 | `speech.test.js` | browser speech wrappers, including the blocked case |
 | `admin.test.js` | built-in logins, hashing, the charge-only gate, adding patients, persistence |
+| `demo.test.js` | the example card and logins shown on the sign-in screens still work |
 
 > **The microphone needs a secure origin.** Browsers refuse it on plain
 > `http://` to anything except `localhost`. The bedside screen says so on load
@@ -291,9 +292,9 @@ Toileting requests from high-fall-risk patients carry a "do not leave
 unattended" flag; two-person assists say so; allergies ride along on every
 ticket.
 
-The launcher tints restricted-diet cards yellow and shows each patient's diet
-order, so a food request diverting to a nurse reads as the safety feature it is
-rather than a bug.
+The example card on the launcher, `CARD-0308A4`, is a regular-diet patient, so
+a visitor's food request goes to Food Services as expected. To see the diet
+rule fire, enter an NPO patient's card instead, such as `CARD-6D7E7F`.
 
 ## Wait times
 
@@ -373,6 +374,7 @@ shared/config.js       routing matrix, roles, service times, department accents
 shared/classifier.js   keyword engine: red flags and the offline fallback
 shared/eta.js          the wait-time model
 shared/csv.js          RFC-4180 parser (the diet column has quoted commas)
+shared/demo.js         example card and logins shown to visitors on the sign-in screens
 server/gemini.js       Gemini classification (structured JSON output)
 server/triage.js       engine orchestration + safety cross-check
 server/guardrails.js   chart-aware overrides (NPO, dysphagia, fall risk)
@@ -397,17 +399,17 @@ scripts/nfc-cards.mjs  generates the URL for each physical tag
 
 1. Staff board on a laptop, signed in as `hk`. Empty. *"This is housekeeping
    right now."*
-2. Tap a card on the tablet, or open the launcher and pick any card **not**
-   tinted yellow. It greets the patient by name and the mic is already
-   listening.
+2. Tap a card on the tablet, or enter the example card `CARD-0308A4` on the
+   launcher. It greets the patient by name and the mic is already listening.
 3. Say *"could I get an extra pillow."* It lands in Housekeeping's column.
    **No nurse was paged.**
 4. Say *"I want a sandwich."* Food Services. Tap **why?** on the board:
    `engine: gemini`. *"No keyword list has the word sandwich in it."*
-5. Sign in as `a.rivera` on a second screen. *My patients* is highlighted on
-   the left; housekeeping's queue sits on the right, visible but not hers.
-6. Now pick a **yellow** card — one of the NPO patients — and ask for ice
-   water. It does **not** go to Food Services. The patient hears *"Your nurse
+5. Sign in as `s.mathew` (that patient's nurse) on a second screen. *My
+   patients* is highlighted on the left; housekeeping's queue sits on the
+   right, visible but not theirs.
+6. Now enter an NPO patient's card, `CARD-6D7E7F`, and ask for ice water. It
+   does **not** go to Food Services. The patient hears *"Your nurse
    needs to check this first."* The nurse's board shows *"Patient is NPO —
    food and fluids must be cleared by the nurse."*
 7. Click the room. The full chart opens: diagnosis, diet order, allergies,
@@ -436,8 +438,9 @@ scripts/nfc-cards.mjs  generates the URL for each physical tag
 - **Authentication is demo grade.** Passwords are plain text in
   [server/auth.js](server/auth.js) and sessions live in memory. It stands in
   for an SSO integration; it is not a security control.
-- **`/api/demo/cards` must be deleted before anything real.** It exists so the
-  launcher can simulate a tap without physical cards.
+- **The sign-in screens print an example card and password** (from
+  [shared/demo.js](shared/demo.js)) so visitors can try the app without a
+  physical card or an account. Remove those notes before anything real.
 - The Gemini key is free tier: 15 requests/minute. Fine for a demo with
   caching, not for a floor of 30 patients. A key beginning `AQ.` is an
   OAuth-style token and may expire; if classification silently drops to the
